@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Restaurante Week</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta de Cores Frias e Minimalistas */
+            --bg-body: #f4f7f9;
+            --bg-card: #ffffff;
+            --primary: #4a6fa5; /* Azul Aço */
+            --secondary: #627d98; /* Cinza Azulado */
+            --accent: #9fb3c8;
+            --text-main: #243b53;
+            --text-light: #829ab1;
+            --border: #e1e7ef;
+            --success: #38b2ac; /* Verde Frio */
+            --column-header: #bcccdc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-main);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* Layout Kanban */
+        .kanban-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .column {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .column-header {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--column-header);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Cards dos Restaurantes */
+        .card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid var(--secondary);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .card.visited {
+            border-left-color: var(--success);
+            background-color: #fafffe;
+        }
+        
+        /* Indicador visual de visitado no card */
+        .card.visited::after {
+            content: "✓";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid var(--success);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-right: 30px; /* Espaço para o check visual */
+        }
+
+        .restaurant-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .price-tag {
+            background-color: #e6fffa;
+            color: #2c7a7b;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .cuisine-type {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        /* Menu Expansível */
+        details {
+            margin-top: 15px;
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        summary::after {
+            content: "+";
+            font-size: 1.2rem;
+        }
+
+        details[open] summary::after {
+            content: "-";
+        }
+
+        .menu-content {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #486581;
+            line-height: 1.5;
+        }
+
+        .menu-section {
+            margin-bottom: 8px;
+        }
+        
+        .menu-section strong {
+            display: block;
+            color: var(--secondary);
